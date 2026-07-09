@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>보험 가입 성향 테스트 | 보험명의 강선생</title>
+<meta name="description" content="내 보험, 내가 고른 걸까? 내 성향대로 가입한 걸까? 10문항으로 확인하는 보험 가입 성향 테스트." />
+<meta property="og:title" content="내 보험, 내가 고른 걸까?" />
+<meta property="og:description" content="보험은 견적 싸움이 아닙니다. 이유를 이해하는 싸움입니다. 3분 보험 성향 테스트." />
+<style>
+:root{
+  --bg:#080A12;
+  --panel:#111524;
+  --panel2:#171C2E;
+  --ink:#F7F3E8;
+  --muted:rgba(247,243,232,.66);
+  --soft:rgba(247,243,232,.10);
+  --line:rgba(247,243,232,.16);
+  --gold:#D6A84F;
+  --gold2:#F1CC7A;
+  --danger:#FF5E57;
+  --blue:#7DD3FC;
+  --green:#8FE3B0;
+  --shadow:0 24px 70px rgba(0,0,0,.38);
+  --radius:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(214,168,79,.28), transparent 30%),
+    radial-gradient(circle at 88% 14%, rgba(125,211,252,.13), transparent 26%),
+    radial-gradient(circle at 50% 105%, rgba(255,94,87,.15), transparent 34%),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.62;
+  letter-spacing:-.035em;
+  -webkit-font-smoothing:antialiased;
+}
+button,a{font-family:inherit}
+button{border:0;cursor:pointer;color:inherit}
+.wrap{width:min(100%,1080px);margin:0 auto;padding:0 20px}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");z-index:0}
+.top{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(18px);
+  background:rgba(8,10,18,.62);
+  border-bottom:1px solid rgba(247,243,232,.09);
+}
+.top .wrap{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px;color:var(--ink)}
+.brand-mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 8px 24px rgba(214,168,79,.3);position:relative}
+.brand-mark:after{content:"";position:absolute;inset:7px;border:2px solid rgba(8,10,18,.7);border-radius:6px}
+.top-pill{font-size:12px;font-weight:800;color:var(--gold2);border:1px solid rgba(214,168,79,.35);padding:7px 11px;border-radius:99px;background:rgba(214,168,79,.08)}
+.hero{position:relative;z-index:1;padding:62px 0 58px;min-height:calc(100vh - 56px);display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:42px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:900;color:var(--gold2);background:rgba(214,168,79,.09);border:1px solid rgba(214,168,79,.28);border-radius:99px;padding:8px 13px;margin-bottom:22px}
+.kicker span{width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 16px var(--gold2)}
+h1{font-size:clamp(38px,7.2vw,76px);line-height:.98;font-weight:950;letter-spacing:-.075em;margin-bottom:24px}
+h1 .gold{color:var(--gold2);display:block}
+.hero-copy{font-size:clamp(17px,2.1vw,22px);line-height:1.58;color:rgba(247,243,232,.84);font-weight:760;margin-bottom:24px;max-width:630px}
+.hero-copy strong{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:rgba(214,168,79,.7)}
+.warning-copy{max-width:610px;border-left:3px solid var(--danger);background:rgba(255,94,87,.075);border-radius:0 18px 18px 0;padding:16px 18px;color:rgba(247,243,232,.74);font-size:15px;line-height:1.68;margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.primary-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:58px;padding:0 25px;border-radius:18px;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#111524;font-weight:950;font-size:17px;letter-spacing:-.04em;
+  box-shadow:0 18px 42px rgba(214,168,79,.28), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:.18s transform,.18s filter;
+}
+.primary-btn:hover{transform:translateY(-2px);filter:saturate(1.06)}
+.ghost-note{font-size:13px;color:rgba(247,243,232,.52);font-weight:700}
+.device{
+  position:relative;
+  width:min(100%,430px);
+  margin:0 auto;
+  border-radius:38px;
+  padding:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.04));
+  border:1px solid rgba(247,243,232,.16);
+  box-shadow:var(--shadow);
+}
+.device:before{content:"";position:absolute;inset:-1px;border-radius:38px;background:linear-gradient(135deg,rgba(214,168,79,.5),transparent 30%,rgba(125,211,252,.25));z-index:-1;filter:blur(16px);opacity:.78}
+.phone-screen{border-radius:28px;background:linear-gradient(180deg,#161B2E,#0E111D);min-height:560px;padding:24px;border:1px solid rgba(247,243,232,.1);overflow:hidden;position:relative}
+.phone-screen:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(214,168,79,.14);filter:blur(42px);right:-150px;top:-80px}
+.mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;position:relative;z-index:1}
+.mock-title{font-weight:950;font-size:15px}.mock-chip{font-size:11px;font-weight:900;color:var(--gold2);border:1px solid rgba(214,168,79,.36);padding:5px 9px;border-radius:99px}
+.score-card{position:relative;z-index:1;border-radius:26px;background:rgba(247,243,232,.07);border:1px solid rgba(247,243,232,.13);padding:24px;margin-bottom:16px}
+.score-label{font-size:12px;color:var(--muted);font-weight:850;margin-bottom:10px}.score-main{font-size:31px;line-height:1.2;font-weight:950;letter-spacing:-.06em}.score-main b{color:var(--gold2)}
+.mini-bars{display:grid;gap:10px;margin-top:20px}.bar{height:10px;border-radius:99px;background:rgba(247,243,232,.1);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--danger))}.bar:nth-child(2) i{width:62%;background:linear-gradient(90deg,var(--blue),var(--gold2))}.bar:nth-child(3) i{width:41%;background:linear-gradient(90deg,var(--green),var(--blue))}
+.preview-list{position:relative;z-index:1;display:grid;gap:11px;margin-top:18px}.preview-item{display:flex;gap:11px;align-items:flex-start;border-radius:18px;background:rgba(8,10,18,.35);border:1px solid rgba(247,243,232,.09);padding:14px}.dot{width:9px;height:9px;border-radius:50%;background:var(--danger);margin-top:8px;box-shadow:0 0 15px rgba(255,94,87,.8)}.preview-item:nth-child(2) .dot{background:var(--gold2);box-shadow:0 0 15px rgba(214,168,79,.7)}.preview-item:nth-child(3) .dot{background:var(--blue);box-shadow:0 0 15px rgba(125,211,252,.7)}.preview-item p{font-size:14px;color:rgba(247,243,232,.78);font-weight:750;line-height:1.45}
+.section{display:none;position:relative;z-index:2;padding:42px 0 70px;min-height:calc(100vh - 56px)}
+.section.active{display:block}.quiz-wrap{width:min(100%,760px);margin:0 auto;padding:0 18px}.progress-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}.q-count{font-size:13px;color:var(--gold2);font-weight:950}.q-percent{font-size:13px;color:rgba(247,243,232,.58);font-weight:850}.progress{height:9px;background:rgba(247,243,232,.1);border-radius:99px;overflow:hidden;margin-bottom:24px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--danger));border-radius:99px;transition:width .35s ease}
+.quiz-card{border-radius:32px;background:linear-gradient(180deg,rgba(247,243,232,.1),rgba(247,243,232,.055));border:1px solid rgba(247,243,232,.15);box-shadow:var(--shadow);padding:30px;overflow:hidden;position:relative}.quiz-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(214,168,79,.15),transparent 34%);pointer-events:none}.q-inner{position:relative;z-index:1}.q-label{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-size:12px;font-weight:950;letter-spacing:.02em;border:1px solid rgba(214,168,79,.26);background:rgba(214,168,79,.08);padding:7px 12px;border-radius:99px;margin-bottom:22px}.q-title{font-size:clamp(25px,4.7vw,42px);line-height:1.12;font-weight:950;letter-spacing:-.07em;margin-bottom:16px;word-break:keep-all}.q-sub{font-size:clamp(15px,2.2vw,18px);line-height:1.65;color:rgba(247,243,232,.69);font-weight:680;margin-bottom:24px;word-break:keep-all;white-space:pre-line}.choice-grid{display:grid;gap:12px}.choice{width:100%;text-align:left;border-radius:22px;border:1px solid rgba(247,243,232,.14);background:rgba(8,10,18,.38);padding:18px 18px 18px 58px;position:relative;min-height:84px;transition:.16s transform,.16s border,.16s background}.choice:hover{transform:translateY(-1px);border-color:rgba(214,168,79,.5);background:rgba(214,168,79,.07)}.choice.selected{border-color:rgba(214,168,79,.9);background:linear-gradient(135deg,rgba(214,168,79,.19),rgba(214,168,79,.055))}.choice .badge{position:absolute;left:18px;top:19px;width:28px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:950;background:rgba(247,243,232,.1);color:rgba(247,243,232,.75)}.choice.selected .badge{background:var(--gold2);color:#111524}.choice b{display:block;font-size:16px;line-height:1.45;font-weight:900;letter-spacing:-.045em;color:var(--ink);word-break:keep-all}.choice small{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:rgba(247,243,232,.52);font-weight:680;word-break:keep-all}.nav-row{display:flex;justify-content:space-between;gap:12px;margin-top:20px}.back-btn,.next-btn{height:52px;border-radius:16px;padding:0 18px;font-size:14px;font-weight:950}.back-btn{background:rgba(247,243,232,.08);color:rgba(247,243,232,.65);border:1px solid rgba(247,243,232,.1)}.next-btn{min-width:166px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111524;opacity:.35;pointer-events:none}.next-btn.active{opacity:1;pointer-events:auto}.interlude{display:none;width:min(100%,720px);margin:0 auto;padding:60px 20px;text-align:center}.interlude.active{display:block}.loader{width:82px;height:82px;border-radius:50%;margin:0 auto 24px;border:2px solid rgba(247,243,232,.12);border-top-color:var(--gold2);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.interlude h2{font-size:clamp(28px,6vw,50px);line-height:1.08;font-weight:950;letter-spacing:-.075em;margin-bottom:18px}.interlude p{white-space:pre-line;color:rgba(247,243,232,.7);font-size:17px;font-weight:700;line-height:1.65}
+.result{display:none;position:relative;z-index:2;padding:42px 0 78px}.result.active{display:block}.result-grid{width:min(100%,980px);margin:0 auto;padding:0 20px;display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}.type-panel,.detail-panel{border-radius:32px;background:linear-gradient(180deg,rgba(247,243,232,.1),rgba(247,243,232,.055));border:1px solid rgba(247,243,232,.15);box-shadow:var(--shadow);padding:28px}.type-code{display:inline-flex;color:#111524;background:linear-gradient(135deg,var(--gold2),var(--gold));border-radius:99px;padding:8px 13px;font-size:12px;font-weight:950;margin-bottom:20px}.type-title{font-size:clamp(32px,6vw,58px);line-height:1.02;letter-spacing:-.08em;font-weight:950;margin-bottom:16px;word-break:keep-all}.type-score{display:flex;align-items:flex-end;gap:8px;margin:18px 0 22px}.type-score strong{font-size:72px;line-height:.85;color:var(--gold2);letter-spacing:-.08em}.type-score span{font-size:18px;color:rgba(247,243,232,.55);font-weight:900}.type-summary{font-size:17px;line-height:1.65;color:rgba(247,243,232,.78);font-weight:760;word-break:keep-all;white-space:pre-line}.result-section-title{font-size:14px;color:var(--gold2);font-weight:950;margin-bottom:11px}.danger-box{border-radius:24px;background:rgba(255,94,87,.09);border:1px solid rgba(255,94,87,.22);padding:20px;margin-bottom:16px}.danger-box h3{font-size:22px;line-height:1.25;margin-bottom:10px;letter-spacing:-.055em}.danger-box p{white-space:pre-line;color:rgba(247,243,232,.75);font-size:15px;font-weight:680;line-height:1.65}.check-list{display:grid;gap:10px;margin:16px 0}.check-item{display:flex;gap:10px;align-items:flex-start;border-radius:18px;background:rgba(8,10,18,.32);border:1px solid rgba(247,243,232,.1);padding:14px}.check-item i{width:20px;height:20px;flex:0 0 20px;border-radius:8px;background:rgba(214,168,79,.16);border:1px solid rgba(214,168,79,.42);margin-top:1px}.check-item p{font-size:15px;font-weight:760;color:rgba(247,243,232,.78);line-height:1.45;word-break:keep-all}.quote{border-left:3px solid var(--gold2);padding:14px 0 14px 16px;color:rgba(247,243,232,.82);font-size:17px;font-weight:900;line-height:1.55;margin:18px 0;white-space:pre-line}.cta-box{border-radius:26px;background:linear-gradient(135deg,rgba(214,168,79,.16),rgba(214,168,79,.055));border:1px solid rgba(214,168,79,.28);padding:20px;margin-top:16px}.cta-box h3{font-size:22px;line-height:1.25;margin-bottom:8px;letter-spacing:-.055em}.cta-box p{font-size:14px;line-height:1.6;color:rgba(247,243,232,.64);font-weight:700;margin-bottom:14px;white-space:pre-line}.kakao-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:17px;background:#FEE500;color:#211800;text-decoration:none;font-size:16px;font-weight:950;letter-spacing:-.045em}.sub-actions{display:flex;gap:10px;margin-top:10px}.small-btn{flex:1;min-height:48px;border-radius:15px;background:rgba(247,243,232,.08);border:1px solid rgba(247,243,232,.11);color:rgba(247,243,232,.72);font-size:13px;font-weight:900;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px}.restart{margin-top:12px;width:100%;height:48px;border-radius:15px;background:rgba(247,243,232,.06);border:1px solid rgba(247,243,232,.1);color:rgba(247,243,232,.58);font-weight:900}
+.disclaimer{width:min(100%,980px);margin:18px auto 0;padding:0 20px;color:rgba(247,243,232,.42);font-size:12px;line-height:1.55;text-align:center;word-break:keep-all}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}.fade{animation:fadeUp .42s ease both}
+@media(max-width:880px){.hero{padding:38px 0 54px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:28px}.device{width:min(100%,390px)}.phone-screen{min-height:455px}.result-grid{grid-template-columns:1fr}.type-score strong{font-size:62px}}
+@media(max-width:560px){.wrap{padding:0 16px}.top .wrap{height:52px}.brand{font-size:13px}.top-pill{display:none}.hero{padding-top:30px}.kicker{font-size:12px;margin-bottom:18px}h1{font-size:45px}.hero-copy{font-size:17px}.warning-copy{font-size:14px}.primary-btn{width:100%;min-height:58px}.ghost-note{width:100%;text-align:center}.device{display:none}.section{padding-top:28px}.quiz-card{border-radius:25px;padding:22px 17px}.q-title{font-size:29px;line-height:1.14}.q-sub{font-size:15px}.choice{border-radius:19px;padding:16px 15px 16px 52px;min-height:82px}.choice .badge{left:15px}.choice b{font-size:15px}.nav-row{position:sticky;bottom:12px;z-index:5}.back-btn,.next-btn{height:54px}.back-btn{width:96px}.next-btn{flex:1;min-width:0}.type-panel,.detail-panel{border-radius:25px;padding:22px 17px}.type-title{font-size:40px}.sub-actions{flex-direction:column}.small-btn{min-height:46px}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark"></span> 보험명의 강선생</div>
+    <div class="top-pill">3분 보험 가입 성향 테스트</div>
+  </div>
+</header>
+
+<main id="hero" class="hero">
+  <div class="wrap hero-grid">
+    <section>
+      <div class="kicker"><span></span> 보험 가입 성향 테스트</div>
+      <h1>내 보험,<br><span class="gold">내가 고른 걸까?</span></h1>
+      <p class="hero-copy">
+        사실은 <strong>내 성향대로 가입한 보험</strong>일 수 있습니다.<br>
+        견적만 보고 가입한 사람과<br>
+        이유까지 이해한 사람은<br>
+        청구할 때 결과가 달라질 수 있습니다.
+      </p>
+      <div class="warning-copy">
+        보험은 가입할 때가 아니라, 필요할 때 진짜 얼굴이 드러납니다.<br>
+        지금 10문항으로 내가 어떤 방식으로 보험을 골랐는지 확인해보세요.
+      </div>
+      <div class="cta-row">
+        <button type="button" class="primary-btn" onclick="startQuiz()">내 보험 성향 테스트하기</button>
+        <div class="ghost-note">가입 없음 · 10문항 · 약 3분</div>
+      </div>
+    </section>
+    <aside class="device" aria-hidden="true">
+      <div class="phone-screen">
+        <div class="mock-top"><div class="mock-title">BSTI Report</div><div class="mock-chip">LIVE</div></div>
+        <div class="score-card">
+          <div class="score-label">보험 선택 습관 분석</div>
+          <div class="score-main">견적만 봤는지,<br><b>이유까지 봤는지</b></div>
+          <div class="mini-bars"><div class="bar"><i style="width:78%"></i></div><div class="bar"><i></i></div><div class="bar"><i></i></div></div>
+        </div>
+        <div class="preview-list">
+          <div class="preview-item"><span class="dot"></span><p>가격만 비교하면 중요한 구멍을 놓칠 수 있습니다.</p></div>
+          <div class="preview-item"><span class="dot"></span><p>가입 후 한 번도 증권을 안 봤다면 위험 신호입니다.</p></div>
+          <div class="preview-item"><span class="dot"></span><p>보험은 견적 싸움이 아니라 이유를 이해하는 싸움입니다.</p></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<section id="quiz" class="section">
+  <div class="quiz-wrap">
+    <div class="progress-head">
+      <div class="q-count" id="qCount">QUESTION 01 / 10</div>
+      <div class="q-percent" id="qPercent">0%</div>
+    </div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="quiz-card" id="quizCard"></div>
+  </div>
+</section>
+
+<section id="interlude" class="interlude">
+  <div class="loader"></div>
+  <h2>답변을 분석 중입니다.</h2>
+  <p>가격을 본 사람인지,
+설명을 이해한 사람인지,
+내 보험을 직접 확인한 사람인지
+확인하고 있습니다.</p>
+</section>
+
+<section id="result" class="result"></section>
+
+<script>
+const KAKAO_URL = "http://pf.kakao.com/_iBxiVn/chat";
+const QUESTIONS = [
+  {
+    title:"보험 가입할 때,\n당신은 어떤 쪽에 가까웠나요?",
+    sub:"처음부터 중요한 질문입니다.\n보험은 ‘누가 추천했는지’보다 ‘내가 이해했는지’가 더 중요합니다.",
+    a:{main:"왜 이렇게 설계됐는지 설명을 듣고 이해하려 했다.",sub:"가격보다 이유가 먼저였다."},
+    b:{main:"가격이 괜찮고 아는 사람이 추천해서 가입했다.",sub:"믿을 만해 보여서 결정했다."}
+  },
+  {
+    title:"보험 알아볼 때\n가장 먼저 본 것은 무엇인가요?",
+    sub:"많은 사람이 보험을 비교했다고 말하지만, 실제로는 월 보험료만 비교한 경우가 많습니다.",
+    a:{main:"보장 범위, 빠진 항목, 왜 필요한지 설명.",sub:"내용을 이해해야 마음이 놓인다."},
+    b:{main:"월 보험료, 납입기간, 누가 더 싸게 해주는지.",sub:"솔직히 가격이 제일 먼저 보인다."}
+  },
+  {
+    title:"견적을 많이 받았다고\n보험을 잘 비교한 걸까요?",
+    sub:"비슷한 설명 몇 번 듣고, 보험료 몇 천 원 차이 비교하다가 ‘이 정도면 잘한 거겠지’ 하고 가입하는 경우가 많습니다.",
+    a:{main:"비슷해 보여도 왜 다른지 끝까지 물어봤다.",sub:"보장표 뒤에 있는 이유가 궁금했다."},
+    b:{main:"비슷해 보여서 가격 맞는 쪽으로 결정했다.",sub:"큰 차이 없어 보여서 싸거나 편한 쪽을 골랐다."}
+  },
+  {
+    title:"가입할 때 들었던 설명,\n지금 다시 말할 수 있나요?",
+    sub:"그때는 다 이해한 것 같았는데, 막상 시간이 지나면 기억나는 건 월 보험료뿐인 경우가 많습니다.",
+    a:{main:"대략은 설명할 수 있다.",sub:"왜 넣은 보장인지 어느 정도 기억난다."},
+    b:{main:"솔직히 잘 기억나지 않는다.",sub:"좋다고 해서 가입한 건 기억난다."}
+  },
+  {
+    title:"가입 후 단 한 번이라도\n보험증권이나 약관을 직접 본 적 있나요?",
+    sub:"보험금은 마음으로 주는 게 아닙니다. 설계사 말로 주는 것도 아닙니다. 결국 약관과 증권에 적힌 대로 움직입니다.",
+    a:{main:"있다. 어떤 보장이 있는지 확인해봤다.",sub:"적어도 내가 뭘 갖고 있는지는 보려고 했다."},
+    b:{main:"없다. 가입하고 나서는 거의 본 적 없다.",sub:"증권이 어디 있는지도 헷갈린다."}
+  },
+  {
+    title:"내일 병원에서\n진단서를 받았습니다.",
+    sub:"이때 보험 실력이 드러납니다. 가입보다 어려운 건 ‘청구해서 받는 것’입니다.",
+    a:{main:"내 보험에서 어떤 항목으로 청구할 수 있을지 확인한다.",sub:"일단 증권과 보장명을 찾아본다."},
+    b:{main:"담당자에게 보내고 ‘이거 되나요?’라고 묻는다.",sub:"내가 판단하기엔 너무 어렵다."}
+  },
+  {
+    title:"숨은 보험금은\n모르면 그냥 지나갑니다.",
+    sub:"모르면 행복할 수 있습니다. 왜냐하면 모르니까요. 그런데 나중에 알게 됩니다. 그때 받을 수 있었던 돈이었다는 걸.",
+    a:{main:"그래서 미리 확인해두는 게 맞다고 생각한다.",sub:"나중에 후회하는 게 더 싫다."},
+    b:{main:"그런 일이 나에게 생길 거라고는 생각하지 않는다.",sub:"설마 내가 놓치는 게 있겠나 싶다."}
+  },
+  {
+    title:"보험료가 부담될 때\n가장 먼저 떠오르는 답은 ‘해지’입니다.",
+    sub:"그런데 해지가 항상 답은 아닙니다. 줄일 보험, 남길 보험, 바꿔야 할 보험, 절대 건드리면 안 되는 보험이 따로 있습니다.",
+    a:{main:"해지 전에 뭐가 빠지는지 먼저 확인한다.",sub:"싸지는 것보다 잃는 게 뭔지 본다."},
+    b:{main:"비싸면 일단 줄이거나 해지부터 생각한다.",sub:"당장 부담이 줄어드는 게 먼저다."}
+  },
+  {
+    title:"‘암보험 있으니까\n암은 다 되는 거 아닌가요?’",
+    sub:"‘수술비 있으면 수술은 다 되는 거 아닌가요?’ ‘실비 있으면 병원비는 거의 다 되는 거 아닌가요?’ 많은 분들이 여기서 처음 막힙니다.",
+    a:{main:"보장되는 경우와 안 되는 경우를 어느 정도 알고 있다.",sub:"보험 이름과 실제 보장은 다를 수 있다는 걸 안다."},
+    b:{main:"가입했으니 웬만하면 다 될 거라고 생각했다.",sub:"솔직히 세부 차이는 잘 모른다."}
+  },
+  {
+    title:"마지막 질문입니다.\n당신의 보험은 어느 쪽에 가깝나요?",
+    sub:"보험을 잘 가입한 사람은 가장 싼 견적을 받은 사람이 아닙니다. 내가 왜 이 보장을 넣었는지, 왜 이 금액인지, 나중에 어떻게 청구해야 하는지 이해하고 가입한 사람입니다.",
+    a:{main:"이유를 이해하고 가입한 보험에 가깝다.",sub:"내가 선택한 이유를 설명할 수 있다."},
+    b:{main:"견적과 추천을 믿고 가입한 보험에 가깝다.",sub:"솔직히 누군가가 짜준 견적서에 가깝다."}
+  }
+];
+const RESULTS = [
+  {
+    range:[0,3], code:"TYPE 01", title:"견적 믿고\n맡기는 타입", scoreLabel:"위험 신호 강함",
+    summary:"보험을 직접 이해하기보다\n추천, 지인, 가격, 담당자 말을 믿고\n결정하는 성향입니다.\n\n편하다는 장점은 있지만,\n정작 내가 어떤 보장을 갖고 있는지\n모를 가능성이 큽니다.",
+    dangerTitle:"문제는 ‘보험이 있다’는 착각입니다.",
+    danger:"이 유형은 보험이 없는 게 문제가 아닙니다.\n있는데도 못 쓰는 보험이 될 수 있다는 게 문제입니다.\n\n매달 보험료는 빠져나가는데,\n청구할 때 어떤 항목으로 받아야 하는지 모르면\n결국 담당자의 말 한마디에 전부 맡기게 됩니다.",
+    misses:["내 보험에서 실제로 청구 가능한 항목", "중복으로 새고 있을 수 있는 보험료", "해지하면 다시 만들기 어려운 조건", "보험사가 먼저 알려주지 않는 숨은 보장"],
+    cta:"내 보험이 진짜 쓸 수 있는 보험인지 물어보기"
+  },
+  {
+    range:[4,6], code:"TYPE 02", title:"찝찝하지만\n미루는 타입", scoreLabel:"점검 필요",
+    summary:"뭔가 부족한 것 같다는 감은 있습니다.\n하지만 바쁘고 어렵고 귀찮아서\n확인을 미루는 성향입니다.\n\n문제는 미루는 동안에도\n보험료는 계속 빠져나간다는 겁니다.",
+    dangerTitle:"찝찝함은 그냥 생기지 않습니다.",
+    danger:"보험을 다시 봐야겠다는 생각이 들었다면\n대부분 이유가 있습니다.\n\n비싼 것 같은 보험료,\n기억나지 않는 설명,\n어디까지 되는지 모르는 보장.\n\n이걸 계속 미루면\n나중에는 ‘그때 확인할걸’이 됩니다.",
+    misses:["비싸서 줄여도 되는 보험과 남겨야 할 보험", "내가 착각하고 있는 보장 범위", "청구 가능한데 지나친 병원비", "설계 당시와 지금 상황의 차이"],
+    cta:"내 보험 찝찝한 부분 물어보기"
+  },
+  {
+    range:[7,8], code:"TYPE 03", title:"비교는 했지만\n한 끗 부족한 타입", scoreLabel:"마지막 점검 필요",
+    summary:"보험을 대충 가입한 편은 아닙니다.\n여러 견적도 보고 설명도 들었을 가능성이 큽니다.\n\n다만 가격과 보장표는 봤지만,\n왜 그렇게 설계됐는지까지 완전히 이해했는지는\n점검이 필요합니다.",
+    dangerTitle:"보험금은 한 끗 차이로 갈립니다.",
+    danger:"특약 하나, 약관 문장 하나,\n청구 코드 하나가 결과를 바꿀 수 있습니다.\n\n거의 다 알고 있다고 생각하는 분들이\n오히려 마지막 구멍을 놓치는 경우가 있습니다.",
+    misses:["같은 진단명이라도 달라지는 청구 포인트", "보장표에는 보이지만 실제 지급 조건이 다른 항목", "가격 비교로는 보이지 않는 약관 차이", "담당자의 청구 대응 실력"],
+    cta:"내가 놓친 한 끗 물어보기"
+  },
+  {
+    range:[9,10], code:"TYPE 04", title:"이유까지\n확인하는 타입", scoreLabel:"상위 점검형",
+    summary:"보험을 꽤 꼼꼼하게 보는 성향입니다.\n가격보다 구조를 보고,\n추천보다 이유를 확인하려는 타입입니다.\n\n다만 보험은\n아는 것과 청구해서 받는 것이 다를 수 있으니\n마지막 점검은 필요합니다.",
+    dangerTitle:"잘 아는 사람일수록 확인을 맡깁니다.",
+    danger:"변호사도 자기 사건은 다른 변호사에게 보여줍니다.\n보험도 마찬가지입니다.\n\n내가 잘 알고 있다고 생각해도\n제3자의 눈으로 보면 다른 구멍이 보일 수 있습니다.",
+    misses:["내가 놓친 약관 표현", "청구 실무에서 갈리는 디테일", "과거 설계와 현재 상품 구조의 차이", "굳이 유지하지 않아도 되는 불필요한 항목"],
+    cta:"내 보험 마지막 점검 물어보기"
+  }
+];
+let current=0;
+let answers=[];
+function el(id){return document.getElementById(id)}
+function startQuiz(){el('hero').style.display='none';el('result').classList.remove('active');el('interlude').classList.remove('active');el('quiz').classList.add('active');current=0;answers=[];renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}
+function renderQuestion(){const q=QUESTIONS[current];const chosen=answers[current];const percent=Math.round((current/QUESTIONS.length)*100);el('qCount').textContent=`QUESTION ${String(current+1).padStart(2,'0')} / ${QUESTIONS.length}`;el('qPercent').textContent=`${percent}%`;el('progressFill').style.width=`${percent}%`;el('quizCard').innerHTML=`<div class="q-inner fade"><div class="q-label">CHECK ${String(current+1).padStart(2,'0')}</div><h2 class="q-title">${q.title}</h2><p class="q-sub">${q.sub}</p><div class="choice-grid"><button class="choice ${chosen==='a'?'selected':''}" onclick="selectAnswer('a')"><span class="badge">A</span><b>${q.a.main}</b><small>${q.a.sub}</small></button><button class="choice ${chosen==='b'?'selected':''}" onclick="selectAnswer('b')"><span class="badge">B</span><b>${q.b.main}</b><small>${q.b.sub}</small></button></div><div class="nav-row"><button class="back-btn" onclick="goBack()">이전</button><button id="nextBtn" class="next-btn ${chosen?'active':''}" onclick="nextQuestion()">${current===QUESTIONS.length-1?'결과 보기':'다음 질문'}</button></div></div>`;}
+function selectAnswer(v){answers[current]=v;renderQuestion()}
+function goBack(){if(current===0){el('quiz').classList.remove('active');el('hero').style.display='flex';window.scrollTo({top:0,behavior:'smooth'});return}current--;renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}
+function nextQuestion(){if(!answers[current])return;if(current<QUESTIONS.length-1){current++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});return}showInterlude()}
+function showInterlude(){el('quiz').classList.remove('active');el('interlude').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});setTimeout(showResult,1450)}
+function showResult(){el('quiz').classList.remove('active');el('interlude').classList.remove('active');const score=answers.filter(x=>x==='a').length;const r=RESULTS.find(x=>score>=x.range[0]&&score<=x.range[1])||RESULTS[0];const encodedMsg=encodeURIComponent(`[BSTI 결과] ${r.title.replace(/\n/g,' ')} / ${score}점\n내 보험이 왜 이렇게 설계됐는지 확인받고 싶습니다.`);const kakao=KAKAO_URL;el('result').innerHTML=`<div class="result-grid fade"><aside class="type-panel"><div class="type-code">${r.code}</div><h2 class="type-title">${r.title}</h2><div class="type-score"><strong>${score}</strong><span>/ 10<br>${r.scoreLabel}</span></div><p class="type-summary">${r.summary}</p></aside><section class="detail-panel"><div class="danger-box"><div class="result-section-title">RESULT INSIGHT</div><h3>${r.dangerTitle}</h3><p>${r.danger}</p></div><div class="result-section-title">당신이 놓칠 수 있는 것</div><div class="check-list">${r.misses.map(m=>`<div class="check-item"><i></i><p>${m}</p></div>`).join('')}</div><div class="quote">견적만 보고 가입할지,\n이유까지 이해하고 가입할지.\n\n그 차이는 가입할 때보다\n청구할 때 더 크게 드러납니다.</div><div class="cta-box"><h3>내 보험, 왜 이렇게 설계됐는지 물어보세요.</h3><p>카카오톡으로 결과 유형을 보내주시면\n보장 구조, 줄일 것, 남길 것, 확인할 것을\n쉽게 풀어서 안내드리겠습니다.</p><a class="kakao-btn" href="${kakao}" target="_blank" rel="noopener">${r.cta}</a><div class="sub-actions"><a class="small-btn" href="mailto:nuno8131@gmail.com?subject=${encodeURIComponent('[BSTI 보험상담 신청] '+r.title.replace(/\n/g,' '))}&body=${encodedMsg}">이메일로 결과 보내기</a><a class="small-btn" href="${kakao}" target="_blank" rel="noopener">카카오 채널 열기</a></div><button class="restart" onclick="startQuiz()">다시 테스트하기</button></div></section></div><p class="disclaimer">본 테스트는 보험 가입 성향을 알아보기 위한 일반 정보 제공용입니다. 특정 보험회사나 상품을 권유하지 않으며, 실제 보장 여부는 가입 시기·약관·담보 구성·고지 내용에 따라 달라질 수 있습니다.</p>`;el('result').classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+</script>
+</body>
+</html>
